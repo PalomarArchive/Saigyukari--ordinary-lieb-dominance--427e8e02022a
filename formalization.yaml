@@ -1,0 +1,104 @@
+version: "v0.4"
+project:
+  name: "Lieb's permanental dominance conjecture for ordinary immanants and its equality cases"
+  description: >-
+    For every complex Hermitian positive semidefinite matrix of any finite order,
+    the permanent bounds the immanant of each irreducible character of the full
+    symmetric group after division by the character degree. For any nonzero
+    finite-dimensional complex representation of that group, equality holds
+    exactly when the action is trivial, the matrix is diagonal, or a diagonal
+    entry vanishes. The results include singular matrices.
+  authors:
+    - name: Junkun Huang
+      orcid: "0009-0006-8411-6335"
+  responsible_maintainers:
+    - name: Junkun Huang
+      orcid: "0009-0006-8411-6335"
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.RT]
+  msc2020: ["15A15", "15A45", "05E10"]
+
+sources:
+  - title: "Ordinary permanental dominance by exchange and Gaussian dilution"
+    authors: [Junkun Huang]
+    type: manuscript
+    id: "https://github.com/Saigyukari/ordinary-lieb-dominance/blob/8dd3cab914ef900a43c5a4c3ccfb039dfaf1216d/exchange_and_dilution.pdf"
+    location: "Main theorem and the corollary in 'When is the bound strict?'"
+    relationship: formalizes
+    note: "The manuscript and Lean development grew together. The exposition shortens several formal arguments."
+  - title: "Lieb's permanental dominance conjecture"
+    authors: [Ian M. Wanless]
+    type: survey
+    id: "https://arxiv.org/abs/2202.01867"
+    relationship: background
+    note: "Generalized matrix functions and the specialization to the full symmetric group."
+  - title: "Lieb's Permanental Dominance Conjecture for Ordinary Immanants through Order Fifteen"
+    authors: [Yinjie Li]
+    type: paper
+    id: "https://arxiv.org/abs/2609.13412"
+    relationship: background
+    note: "Earlier finite-order analysis and the first-row comparison."
+  - title: "A solution to Chollet's permanent conjecture"
+    authors: [Teng Zhang]
+    type: paper
+    id: "https://arxiv.org/abs/2612.07595"
+    relationship: background
+    note: "Motivated the Gaussian translation argument in Section 5."
+
+related_formalizations:
+  - id: "https://github.com/Saigyukari/ordinary-lieb-dominance/tree/8dd3cab914ef900a43c5a4c3ccfb039dfaf1216d"
+    relationship: builds-on
+    note: "The two libraries from this project's v0.1.0 share one Lake project here. The Challenge and Solution expose both results to Comparator."
+
+status:
+  scope: >-
+    Both statements apply to all finite label sets, including the empty set,
+    with no rank bound or external certificate hypothesis. The inequality
+    uses an irreducible representation. The equality criterion also allows
+    reducible representations. Proper subgroups lie outside these statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: [ChatGPT, OpenAI Codex]
+      framework: "ChatGPT and Codex"
+      tool_setup: "AI-assisted mathematical derivation, drafting, Lean implementation, debugging and verification with Lake."
+      prompting_notes: "The human author directed the research, suggested the physical analogies, and requested a uniform proof and a Lean verification without extra axioms."
+  spend_usd: "not tracked"
+  notes: >-
+    AI systems contributed substantially to the mathematics, writing and
+    formalization. Earlier exploratory numerical checks are outside the Lean
+    proof. The only two deliberate placeholders are in the separate statement
+    file Challenge.lean and are excluded from the proof counts.
+
+fidelity:
+  divergences: >-
+    The formalization also covers the empty label set. It uses hives for the
+    comparison presented via highest vectors in Section 11. The physical
+    interpretations and each individual derivation in the prose are outside
+    the two certified statements.
+
+review:
+  status: self-assessed
+  notes: "Local builds, statement inspection and transitive axiom audits. No independent human review is claimed."
+
+alignment:
+  namespace: OrdinaryLiebRegistry
+  statements:
+    - source: "Main theorem"
+      lean: OrdinaryLiebRegistry.dominance
+      module: Solution
+      status: proved
+      note: "Both permutation sums and normalization are explicit."
+    - source: "Corollary on strictness and the extension to normalized characters"
+      lean: OrdinaryLiebRegistry.equality_iff
+      module: Solution
+      status: proved
+      note: "Includes nonzero finite-dimensional reducible representations."
+
+acknowledgements: "Lean, Mathlib, TauCeti, Comparator and the works cited in the mathematical manuscript."
